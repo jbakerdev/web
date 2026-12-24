@@ -1,0 +1,8 @@
+# Audit all gems listed in the Gemfile.lock for known security problems by running bin/bundler-audit.
+# CVEs that are not relevant to the application can be enumerated on the ignore list below.
+
+ignore:
+  # css_parser quadratic parsing DoS via an unclosed parenthesis. Unpatched through 3.6.0 (latest).
+  # Only reached through Lookbook's StylesExtractor, which parses <style> blocks from our own preview
+  # templates, not request input. Remove once css_parser ships a fix.
+  - CVE-2026-152881
